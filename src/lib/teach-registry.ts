@@ -67,8 +67,10 @@ export function stepBlocks(step: Step, lesson: Lesson): Block[] {
   const mk = (kind: BlockKind, key: string, label: string, extra: Partial<Block> = {}): Block => ({ id: `${step.id}:${kind}:${key}`, kind, stepId: step.id, label, controls: CONTROLS[kind], ...extra })
 
   /* 오늘의 질문은 도입 맨 앞 — 답하면 출석이다. 두 화면이 같은 자리에 같은 블록을 그린다 (강의자 지시 2026-09-22) */
-  if (step.kind === 'intro') out.push(mk('question', 'question', '오늘의 질문 — 출석 · 모둠 나누기'))
-  out.push(mk('roundBanner', 'round', '모둠'))
+  if (lesson.layout !== 'closing') {
+    if (step.kind === 'intro') out.push(mk('question', 'question', '오늘의 질문 — 출석 · 모둠 나누기'))
+    out.push(mk('roundBanner', 'round', '모둠'))
+  }
   /* 묻는 것이 먼저다 — 자료보다 앞에 둔다 (강의자 지시 2026-09-21) */
   if (step.prompt) out.push(mk('prompt', 'prompt', `물음 · ${step.prompt}`))
   if (step.activity) out.push(mk('task', 'task', `과제 · ${step.activity.task}`))

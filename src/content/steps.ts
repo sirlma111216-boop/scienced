@@ -20,6 +20,7 @@ export const STEP_IDS: Record<Layout, string[]> = {
   method: ['intro', 'concepts', 'activity-1', 'activity', 'wrapup'],
   edu80: ['intro', 'concepts', 'activity', 'concepts-2', 'activity-2', 'wrapup'],
   edu40: ['intro', 'concepts', 'activity', 'wrapup'],
+  closing: ['semester-review', 'semester-reflection', 'semester-farewell'],
 }
 
 /** 정리 칸의 key. 포트폴리오·검사가 같은 이름을 쓴다 */
@@ -29,6 +30,8 @@ export const INTRO_KEY = 'choice'
 
 /** 화면에 보이는 단계 이름 — 골격마다 다르다 (교수법의 `activity` 는 「활동 2」) */
 export function stepLabel(layout: Layout, stepId: string): string {
+  const closing: Record<string, string> = { 'semester-review': '한 학기 정리', 'semester-reflection': '나의 소감', 'semester-farewell': '나눔과 인사' }
+  if (layout === 'closing' && closing[stepId]) return closing[stepId]
   if (stepId === 'activity-1') return '활동 1'
   if (stepId === 'activity') return layout === 'method' ? '활동 2' : layout === 'edu80' ? '활동 1' : '활동'
   const fixed: Record<string, string> = { intro: '도입', concepts: '개념', 'concepts-2': '개념 2부', 'activity-2': '활동 2', wrapup: '정리' }
@@ -71,6 +74,14 @@ function conceptStep(id: string, order: number, cs: KeyConcept[], n: 1 | 2): Ste
 }
 
 export function buildSteps(lesson: Lesson): Step[] {
+  if (lesson.layout === 'closing') {
+    // 이전 18강 응답과 섞이지 않는 새 경로. 일반 차시의 퀴즈·모둠·게임을 만들지 않는다.
+    return [
+      { id: 'semester-review', kind: 'intro', order: 1, title: '한 학기 정리', shortTitle: '한 학기 정리', material: [lesson.intro.stimulus, ...lesson.closing.script], fields: [], concepts: [] },
+      { id: 'semester-reflection', kind: 'wrapup', order: 2, title: '나의 소감', shortTitle: '나의 소감', material: [], fields: [lesson.closing.reflection], concepts: [], prompt: lesson.wrapup.prompt, promptGuidance: lesson.closing.guidance },
+      { id: 'semester-farewell', kind: 'concepts', order: 3, title: '나눔과 인사', shortTitle: '나눔과 인사', material: lesson.closing.farewell, fields: [], concepts: [] },
+    ]
+  }
   const L = lesson.layout
   const steps: Step[] = [
     {
@@ -124,5 +135,5 @@ export function stepIdsOf(layout: Layout): string[] {
 
 /** 개념 단계 — 응답 문서에는 잠깐 확인의 답만 있다. 쓰는 칸이 아니므로 제출 현황·포트폴리오가 뺀다 */
 export function isConceptStepId(stepId: string): boolean {
-  return stepId === 'concepts' || stepId === 'concepts-2'
+  return stepId === 'concepts' || stepId === 'concepts-2' || stepId === 'semester-review' || stepId === 'semester-farewell'
 }

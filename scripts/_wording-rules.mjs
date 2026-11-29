@@ -181,5 +181,14 @@ export function studentStrings(lesson) {
   activity('activity', lesson.activity)
   activity('activity2', lesson.activity2)
   push('wrapup.prompt', lesson.wrapup?.prompt)
+  if (lesson.layout === 'closing') {
+    // 교수자가 읽는 종강 원고는 구어체를 허용하되 문장 길이·표기 검사는 유지한다.
+    for (const m of [...lesson.closing.script, ...lesson.closing.farewell]) {
+      push(`closing.${m.id}.title`, m.title, false)
+      push(`closing.${m.id}.body`, m.body, false)
+    }
+    push('closing.guidance', lesson.closing.guidance, false)
+    push('closing.reflection.help', lesson.closing.reflection.help, false)
+  }
   return out
 }

@@ -227,7 +227,9 @@ export function ResponseCollector({
             </span>
           ) : null}
           <span className="text-body-sm" style={{ opacity: 0.66 }}>
-            제출하기 전에는 다른 사람의 답이 보이지 않습니다. 제출하면 다시 쓰지 않습니다.
+            {step.promptGuidance
+              ? '제출한 소감은 본인과 강사가 확인합니다. 함께 나누고 싶은 내용은 마지막 시간에 직접 이야기해 주세요. 제출하면 다시 쓰지 않습니다.'
+              : '제출하기 전에는 다른 사람의 답이 보이지 않습니다. 제출하면 다시 쓰지 않습니다.'}
           </span>
           {errors.__submit ? (
             <p role="alert" className="text-body-sm" style={{ fontWeight: 480, margin: 0 }}>

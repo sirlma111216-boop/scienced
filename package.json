@@ -12,6 +12,7 @@
     "deploy:rules": "npx --yes --package=firebase-tools firebase deploy --only firestore:rules",
     "emulators": "node scripts/emulators.mjs",
     "test:flow": "node scripts/test-flow.mjs",
+    "test:closing": "node --import ./scripts/_loader.mjs scripts/test-closing.mjs",
     "test:delete": "node --import ./scripts/_loader.mjs scripts/test-delete.mjs",
     "test:writes": "node --import ./scripts/_loader.mjs scripts/test-writes.mjs",
     "test:rules": "node scripts/test-rules.mjs",

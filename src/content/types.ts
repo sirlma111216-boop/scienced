@@ -12,7 +12,7 @@ export type CourseId = 'method' | 'edu'
 export type LessonId = string
 
 /** 차시 골격. 4.1 · 4.2 */
-export type Layout = 'method' | 'edu80' | 'edu40'
+export type Layout = 'method' | 'edu80' | 'edu40' | 'closing'
 
 /** 발표자 선정 게임 종류 (6절). 라이브러리는 games.ts 에 있다. */
 export type GameKind =
@@ -296,7 +296,7 @@ export interface LessonTheory {
 
 /* ─────────────────────────── 차시 (4.3) ─────────────────────────── */
 
-export interface Lesson {
+interface LessonBase {
   id: LessonId
   courseId: CourseId
   order: number
@@ -305,7 +305,6 @@ export interface Lesson {
   centralQuestion: string
   /** 「~를 구분한다」 「~를 고른다」 꼴. 「이해한다」 「안다」 금지 */
   objectives: [string, string, string]
-  layout: Layout
   intro: Intro
   /** 교수법 3~4장 · 교육론 80분 각 부 3~4장 · 40분 2~3장 */
   concepts: KeyConcept[]
@@ -317,7 +316,6 @@ export interface Lesson {
    */
   activity1?: LightActivity
   /** 모둠·게임이 있는 활동 — 교수법에서는 화면 이름이 「활동 2」다 (단계 id 는 그대로 `activity`) */
-  activity: Activity
   /** edu80 전용 — 활동 2 */
   activity2?: Activity
   wrapup: Wrapup
@@ -327,6 +325,26 @@ export interface Lesson {
   /** 옛 골격의 단계 id — 이미 낸 응답을 포트폴리오에서 계속 보이려고 (1·2강) */
   legacyStepIds?: string[]
 }
+
+export interface RegularLesson extends LessonBase {
+  layout: Exclude<Layout, 'closing'>
+  activity: Activity
+}
+
+/** 종강은 한 학기 정리 원고 · 개인 소감 · 자발적 나눔으로 진행한다. */
+export interface ClosingLesson extends LessonBase {
+  layout: 'closing'
+  activity?: never
+  closing: {
+    script: Stimulus[]
+    reflection: FieldDef
+    guidance: string
+    farewell: Stimulus[]
+    minutes: { review: number; reflection: number; sharing: number }
+  }
+}
+
+export type Lesson = RegularLesson | ClosingLesson
 
 /** 차시 색인 — 내용 없이 목록을 그리는 데 쓴다. 미공개 차시의 내용은 번들에서 따로 내려온다 */
 export interface LessonIndexEntry {
@@ -357,6 +375,8 @@ export interface Step {
   concepts: KeyConcept[]
   /** 도입·정리처럼 단계 자체가 묻는 물음. 화면 맨 앞에 크게 나온다 (강의자 지시 2026-09-21) */
   prompt?: string
+  /** 종강처럼 일반 정리 문항과 다른 작성 안내가 필요한 경우. */
+  promptGuidance?: string
   /** 활동 단계면 그 활동 */
   /** 활동 단계면 그 활동 — 교수법 활동 1 은 모둠·게임이 없다 (hasGroupAndGame 으로 가른다) */
   activity?: Activity | LightActivity

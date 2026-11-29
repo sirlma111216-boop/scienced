@@ -27,6 +27,23 @@ for (const course of await loadCourses()) {
     lessons += 1
     const at = where(l)
 
+    // 2026-11-29 요청: 교수법 종강은 원고 · 소감 한 칸 · 자발적 나눔, 20~30분.
+    if (l.layout === 'closing') {
+      const steps = buildSteps(l)
+      if (course.courseId !== 'method' || l.id !== '18') fail('종강', `${at} 은 지정된 종강 차시가 아니다`)
+      if (steps.map(s => s.id).join(',') !== STEP_IDS.closing.join(',')) fail('종강', '종강의 세 단계가 맞지 않는다')
+      if (writingSlots(l) !== 1 || steps.flatMap(s => s.fields).length !== 1) fail('종강', '소감은 한 단계의 한 칸만 쓴다')
+      const blocks = steps.flatMap(s => stepBlocks(s, l))
+      if (blocks.some(b => ['question', 'roundBanner', 'concepts', 'wall', 'group', 'game', 'more'].includes(b.kind))) fail('종강', '종강에 퀴즈·모둠·게임·자동 공유가 들어 있다')
+      const total = Object.values(l.closing.minutes).reduce((a, b) => a + b, 0)
+      if (total < 20 || total > 30) fail('종강', '종강 계획은 20~30분이어야 한다')
+      if (l.objectives.length !== 3 || !l.centralQuestion.endsWith('?')) fail('종강', '종강 목표와 중심 질문이 없다')
+      if (!l.closing.script.length || !l.closing.farewell.length || !l.closing.reflection.required) fail('종강', '원고·소감·인사가 누락됐다')
+      if (['intro', 'concepts', 'activity-1', 'activity', 'wrapup'].some(id => !l.legacyStepIds?.includes(id))) fail('종강', '옛 18강 응답 경로가 누락됐다')
+      pass('종강', '교수법 18강은 정리 원고·소감 한 칸·자발적 나눔으로 진행한다')
+      continue
+    }
+
     /* 골격 */
     if (!STEP_IDS[l.layout]) {
       fail('골격', `${at} 의 layout 「${l.layout}」 은 method · edu80 · edu40 중 하나가 아니다`)
@@ -108,7 +125,7 @@ for (const course of await loadCourses()) {
 }
 
 if (lessons === 0) fail('골격', '차시가 하나도 없다')
-pass('골격', `${lessons}개 차시가 과목별 골격(교수법 5 / 80분 6 / 40분 4 단계)과 쓰기 칸 수(4 / 4 / 3)를 지킨다`)
+pass('골격', `${lessons}개 차시가 일반 수업 골격과 종강 예외(3단계·소감 한 칸)를 지킨다`)
 pass('활동 다섯 단', '모든 활동이 상황 · 과제 · 칸 1~2 · 광장을 갖추고, 활동 1(교수법)을 뺀 모든 활동에 모둠 데이터 · 게임이 그 순서로 있다')
-pass('정리 문항', '모든 정리 문항이 「근거가 된 개념 … 없었다면」 꼴이다')
+pass('정리 문항', '일반 차시는 개념에 근거한 정리, 종강은 한 학기 소감을 쓴다')
 report('verify:flow')

@@ -16,13 +16,15 @@ export function StepPrompt({ step }: { step: Step }) {
   return (
     <ColorBlock tone={intro ? 'lilac' : 'mint'}>
       <p className="eyebrow" style={{ margin: 0 }}>
-        {intro ? '오늘의 물음' : '오늘의 정리'}
+        {step.promptGuidance ? '한 학기를 돌아보며' : intro ? '오늘의 물음' : '오늘의 정리'}
       </p>
       <p className="text-headline" style={{ margin: '10px 0 0' }}>
         <Rich text={step.prompt} />
       </p>
       <div style={{ marginTop: 16 }}>
-        {intro ? (
+        {step.promptGuidance ? (
+          <p className="text-body" style={{ margin: 0, whiteSpace: 'pre-line' }}>{step.promptGuidance}</p>
+        ) : intro ? (
           <>
             <Caption>무엇을 보고 정하나</Caption>
             <p className="text-body" style={{ margin: '4px 0 0' }}>
