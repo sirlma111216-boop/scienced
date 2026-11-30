@@ -172,6 +172,7 @@ export function StudentGameInput({
       const matches = (view.matches as Array<{ round: number; a: string; b: string | null; winner: string | null; key: string }> | undefined) ?? []
       const mineMatch = [...matches].reverse().find((m) => (m.a === uid || m.b === uid) && !m.winner)
       const alive = (view.alive as string[] | undefined) ?? []
+      if ((view.finalists as string[] | undefined)?.includes(uid)) return <p className="text-body">발표자로 정해졌습니다. 두 번째 발표자를 정하고 있습니다.</p>
       if (!mineMatch) {
         return <p className="text-body">{alive.includes(uid) ? '다음 상대를 기다린다.' : '이번 판에서 나갔다. 결과를 기다린다.'}</p>
       }
@@ -181,7 +182,7 @@ export function StudentGameInput({
       return (
         <div>
           <p className="text-body" style={{ margin: 0 }}>
-            상대 {opp ? nameOf(opp) : '없음'} · {mineMatch.round + 1}라운드
+            가위·바위·보 중 하나를 고르세요. 상대 {opp ? nameOf(opp) : '없음'} · {mineMatch.round + 1}라운드
           </p>
           <div className="flex flex-wrap gap-xs" style={{ marginTop: 10 }}>
             {(['scissors', 'rock', 'paper'] as const).map((h) => (

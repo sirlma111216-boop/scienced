@@ -108,7 +108,7 @@ export function GroupStep({
       </p>
 
       {/* 모둠원이 낸 것 — sentence·vote 는 각자의 글을 읽는다 */}
-      {group.format === 'sentence' || group.format === 'vote' ? (
+      {group.format === 'sentence' || group.format === 'reply' || group.format === 'vote' ? (
         <ul style={{ listStyle: 'none', padding: 0, margin: '16px 0 0' }}>
           {members.map((m) => (
             <li key={m.uid} className="rounded-md" style={{ padding: '10px 12px', marginBottom: 6, boxShadow: `inset 0 0 0 ${m.uid === uid ? 2 : 1}px ${m.uid === uid ? '#000' : '#e6e6e6'}` }}>
@@ -117,7 +117,7 @@ export function GroupStep({
                 {m.uid === uid ? <span className="caption" style={{ marginLeft: 6 }}>나</span> : null}
               </span>
               <p className="text-body" style={{ margin: '4px 0 0', whiteSpace: 'pre-line' }}>
-                {group.format === 'vote' ? `${String(m.value ?? '')} — ${m.reason ?? ''}` : String(m.value ?? '')}
+                {group.format !== 'sentence' ? `${String(m.value ?? '')} — ${m.reason ?? ''}` : String(m.value ?? '')}
               </p>
             </li>
           ))}
@@ -129,7 +129,7 @@ export function GroupStep({
       </div>
 
       {/* 대표가 할 일 */}
-      {group.format === 'sentence' ? (
+      {group.format === 'sentence' || group.format === 'reply' ? (
         <div style={{ marginTop: 16 }}>
           <label htmlFor="group-sentence" className="text-body-sm" style={{ fontWeight: 480, display: 'block' }}>
             {group.repPrompt ?? '모둠의 한 문장'}
@@ -137,7 +137,7 @@ export function GroupStep({
           <textarea id="group-sentence" className="field" rows={2} value={sentence} onChange={(e) => setSentence(e.target.value)} style={{ marginTop: 6 }} />
           <div className="flex items-center gap-md" style={{ marginTop: 8 }}>
             <Button disabled={busy || !sentence.trim()} onClick={() => void setValue(sentence.trim())}>
-              모둠 문장 올리기
+              {group.format === 'reply' ? '모둠 답장 올리기' : '모둠 문장 올리기'}
             </Button>
             <Caption>모둠에서 한 사람이 올립니다. 다시 올리면 바뀝니다.</Caption>
           </div>

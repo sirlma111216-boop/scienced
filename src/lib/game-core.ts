@@ -313,12 +313,13 @@ function rps(ctx: GameContext): Derived {
   }
   let alive = shuffleSeeded(seed, 'rps-order', ps.map((p) => p.uid))
   let round = 0
-  /** 진 순서 */
-  const out: string[] = []
+  const loserBracket = pick === 'firstOut'
+  let lastMatch = false
+  const finalists: string[] = []
   const matches: Array<{ round: number; a: string; b: string | null; winner: string | null; key: string }> = []
   let roundStart = t0
   let pending = false
-  while (alive.length > PRESENTER_COUNT && round < 6) {
+  while (alive.length > PRESENTER_COUNT || lastMatch) {
     const next: string[] = []
     for (let i = 0; i < alive.length; i += 2) {
       const a = alive[i]
@@ -353,19 +354,26 @@ function rps(ctx: GameContext): Derived {
       matches.push({ round, a, b, winner, key })
       if (!winner) pending = true
       else {
-        next.push(winner)
-        out.push(winner === a ? b : a)
+        const loser = winner === a ? b : a
+        if (loserBracket && alive.length === 3) {
+          // 세 명 중 둘은 실제로 한 번씩 져야 한다. 첫 패자는 확정하고 승자와 대기자가 겨룬다.
+          finalists.push(loser)
+          next.push(winner)
+        } else {
+          next.push(loserBracket ? loser : winner)
+        }
       }
     }
     if (pending) break
+    lastMatch = loserBracket && alive.length === 3
     alive = next
     round += 1
     roundStart += 20000 * 2
-    if (pick === 'firstOut' && out.length >= PRESENTER_COUNT) break
   }
-  const finished = !pending && (alive.length <= PRESENTER_COUNT || (pick === 'firstOut' && out.length >= PRESENTER_COUNT) || round >= 6)
-  const winners = finished ? pickTwo(ctx, pick === 'firstOut' ? out : alive).winners : []
-  return { finished, winnerUids: winners, reason: finished ? (pick === 'firstOut' ? '가장 먼저 진 두 사람' : `${round}라운드 뒤 결승에 오른 두 사람`) : '', view: { round, matches, alive } }
+  const finished = !pending && alive.length <= PRESENTER_COUNT && !lastMatch
+  const winners = finished ? [...finalists, ...alive] : []
+  const reason = ps.length <= PRESENTER_COUNT ? '참가자가 두 명 이하라서 전원이 발표합니다.' : loserBracket ? '패자전에서 최종 선정된 두 사람' : `${round}라운드 뒤 결승에 오른 두 사람`
+  return { finished, winnerUids: winners, reason: finished ? reason : '', view: { round, matches, alive, finalists } }
 }
 
 /* ─────────────────────────── 모둠 협동 ─────────────────────────── */

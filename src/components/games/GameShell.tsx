@@ -269,7 +269,7 @@ function LibraryGame({
       <p className="text-body" style={{ margin: '8px 0 0' }}>
         {gameRule(kind, activity.gameOptions)}
       </p>
-      <Caption>발표자는 두 명이다. 게임 결과로 둘이 안 되면 아무것도 내지 않은 사람부터 채운다.</Caption>
+      {kind === 'rps' ? <Caption>비기면 다시 냅니다. 다섯 번 연속 비기거나 둘 다 제한 시간 안에 내지 않으면 추첨합니다. 한 사람만 내면 그 사람이 이깁니다. 참가자가 두 명 이하면 모두 발표합니다.</Caption> : <Caption>발표자는 두 명이다. 게임 결과로 둘이 안 되면 아무것도 내지 않은 사람부터 채운다.</Caption>}
       {spec.reaction ? <Caption>반응 속도 게임이다 — 기기와 회선에 따라 다를 수 있다.</Caption> : null}
 
       {groupGate ? (

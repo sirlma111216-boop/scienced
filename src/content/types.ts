@@ -184,9 +184,10 @@ export interface KeyConcept {
  *   rank        순위 → 순위 합산 → 순위표
  *   vote        선택 하나 + 이유 → 모둠 분포 + 대표가 고른 이유 하나
  *   sentence    각자 쓴 것을 모둠에서 읽고 대표가 한 문장
+ *   reply       개인의 선택과 질문을 읽고 모둠 답장을 작성
  *   sort        카드를 두 통에 → 통마다 카드 수 → 갈린 카드
  */
-export type GroupFormat = 'allocation' | 'rank' | 'vote' | 'sentence' | 'sort'
+export type GroupFormat = 'allocation' | 'rank' | 'vote' | 'sentence' | 'reply' | 'sort'
 
 export interface GroupData {
   format: GroupFormat

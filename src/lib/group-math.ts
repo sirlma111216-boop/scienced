@@ -78,6 +78,7 @@ export function summarize(format: GroupFormat, field: FieldDef, members: MemberV
       const first = rankSum(field, members)[0]
       return first ? `1순위 ${first.label}` : ''
     }
+    case 'reply':
     case 'vote': {
       const top = [...voteCounts(field, members)].sort((a, b) => b.count - a.count)[0]
       return top ? `${top.option} ${top.count}명` : ''
@@ -99,6 +100,7 @@ export function formatMatchesField(format: GroupFormat, field: FieldDef | undefi
       return field.kind === 'allocation'
     case 'rank':
       return field.kind === 'rank'
+    case 'reply':
     case 'vote':
       return field.kind === 'choice'
     case 'sentence':

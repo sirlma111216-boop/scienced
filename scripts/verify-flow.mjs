@@ -102,8 +102,8 @@ for (const course of await loadCourses()) {
       const gf = a.fields.find((f) => f.key === a.group?.fieldKey)
       if (!gf) fail('활동 ④ 모둠', `${tag} 모둠 데이터가 가리키는 칸 「${a.group?.fieldKey}」 이 활동 칸에 없다`)
       else if (!formatMatchesField(a.group.format, gf)) fail('활동 ④ 모둠', `${tag} 형식 ${a.group.format} 과 칸 종류 ${gf.kind} 가 맞지 않는다`)
-      if (a.group?.format === 'vote' && !a.fields.some((f) => f.key === a.group.reasonKey)) fail('활동 ④ 모둠', `${tag} vote 형식인데 이유 칸(reasonKey)이 없다`)
-      if ((a.group?.format === 'sentence' || a.group?.format === 'vote') && !a.group.repPrompt) fail('활동 ④ 모둠', `${tag} ${a.group.format} 형식인데 대표에게 하는 말(repPrompt)이 없다`)
+      if ((a.group?.format === 'vote' || a.group?.format === 'reply') && !a.fields.some((f) => f.key === a.group.reasonKey)) fail('활동 ④ 모둠', `${tag} vote 형식인데 이유 칸(reasonKey)이 없다`)
+      if ((a.group?.format === 'sentence' || a.group?.format === 'reply' || a.group?.format === 'vote') && !a.group.repPrompt) fail('활동 ④ 모둠', `${tag} ${a.group.format} 형식인데 대표에게 하는 말(repPrompt)이 없다`)
       if (!a.game) fail('활동 ⑤ 게임', `${tag} 에 게임이 없다`)
       for (const f of a.fields) if (f.required !== true) fail('활동 ② 쓰기', `${tag} 칸 「${f.label}」 이 required 가 아니다 — 한 번만 쓰되 비워 둘 수 없다`)
     }

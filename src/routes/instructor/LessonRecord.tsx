@@ -370,7 +370,7 @@ function StepRecord({
 
 /** 모둠 값 — 문장은 그대로, 투표는 대표가 고른 사람의 이유, 계산값은 짧게 */
 function groupValueText(v: GroupValue, nameOf: (uid: string) => string, docs: ResponseDoc[], step: Step, round: GroupRound | null): string {
-  if (v.format === 'sentence') return typeof v.value === 'string' ? v.value : String(v.value ?? '')
+  if (v.format === 'sentence' || v.format === 'reply') return typeof v.value === 'string' ? v.value : String(v.value ?? '')
   if (v.format === 'vote') {
     const uid = typeof v.value === 'string' ? v.value : ''
     const reasonKey = step.activity && 'group' in step.activity ? step.activity.group?.reasonKey : undefined

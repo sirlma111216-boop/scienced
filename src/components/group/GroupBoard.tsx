@@ -104,6 +104,7 @@ export function GroupCell({
         </div>
       )
     }
+    case 'reply':
     case 'sentence': {
       const sentence = value && typeof value.value === 'string' ? value.value : ''
       return sentence ? (
@@ -111,7 +112,7 @@ export function GroupCell({
           {sentence}
         </p>
       ) : (
-        <Caption>{members.length}명이 썼다 — 모둠 문장은 아직</Caption>
+        <Caption>{members.length}명이 썼다 — {group.format === 'reply' ? '모둠 답장 작성 전' : '모둠 문장은 아직'}</Caption>
       )
     }
     case 'sort': {

@@ -28,7 +28,7 @@ export const EDU_INDEX: LessonIndexEntry[] = [
   idx('06', 6, 'edu40', '과학의 방법은 하나가 아니다', '교과서 실험을 순서대로 따라 한 학생은 탐구를 한 것인가?', false, EDU_LEGACY_STEP_IDS),
   idx('07', 7, 'edu40', '수업 모형의 순서에는 이유가 있다', '수업 시간이 줄어들 때 학생의 탐색·설명·적용을 어떻게 지킬 것인가?', false, EDU_LEGACY_STEP_IDS),
   idx('08', 8, 'edu40', '좋은 비유에는 한계선이 있다', '비유와 모형 때문에 생긴 오해를 학생이 스스로 고치도록 어떻게 도울 것인가?', false, EDU_LEGACY_STEP_IDS),
-  idx('09', 9, 'edu40', '모두가 근거를 말하는 모둠 토론', '모둠 토론에서 모든 학생이 자료를 근거로 설명하게 하려면 무엇이 필요한가?', false, EDU_LEGACY_STEP_IDS),
+  idx('09', 9, 'edu40', '모두가 근거를 말하는 모둠 토론', '모둠에서 한 학생만 대답할 때, 다른 학생도 자료를 보고 자기 생각을 말하게 하려면 어떻게 할까?', false, EDU_LEGACY_STEP_IDS),
   idx('10', 10, 'edu40', '과학만으로 답이 정해지지 않을 때', '과학 자료와 서로 다른 가치를 함께 고려하는 쟁점 수업을 어떻게 운영할 것인가?', false, EDU_LEGACY_STEP_IDS),
   idx('11', 11, 'edu40', '평가로 확인하고 다음 배움을 돕기', '학생의 탐구를 무엇으로 평가하고, 그 결과를 다음 학습에 어떻게 활용할 것인가?', false, EDU_LEGACY_STEP_IDS),
 ]
