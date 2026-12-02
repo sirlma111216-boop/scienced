@@ -17,6 +17,7 @@ import { LockedCard, StimulusView } from '@/components/stimulus/StimulusView'
 import { DistributionView } from '@/components/response/DistributionView'
 import { FieldRenderer } from '@/components/response/fields'
 import { ResponseCollector } from '@/components/response/ResponseCollector'
+import { ReflectionBoard } from '@/components/response/ReflectionBoard'
 import { ShareBar, WallCard } from '@/components/wall/Wall'
 import { GroupBoard } from '@/components/group/GroupBoard'
 import { GroupStep } from '@/components/group/GroupStep'
@@ -85,6 +86,7 @@ export function LessonBody({
   const revealed = session?.revealed ?? []
   const isOpen = (gate: { type: string; of: string }) => (gate.type === 'afterSubmit' ? true : revealed.includes(gate.of))
   const firstField = blocks.findIndex((b) => b.kind === 'field')
+  const isClosingReflection = lesson.layout === 'closing' && step.id === 'semester-reflection'
   const groups = round?.groups ?? []
   const myGroup = user ? (groups.find((g) => g.memberUids.includes(user.uid)) ?? null) : null
   const groupField = step.activity?.group ? step.fields.find((f) => f.key === step.activity!.group!.fieldKey) : undefined
@@ -223,7 +225,11 @@ export function LessonBody({
                   ) : (
                     <LockedCard title={f.label} message={f.gate?.lockedMessage ?? ''} />
                   )}
-                  <TeacherResponses block={b} field={f} docs={teacher.docs} students={teacher.students} nameOf={teacher.nameOf} />
+                  {isClosingReflection ? (
+                    <ReflectionBoard docs={teacher.docs} fieldKey={f.key} nameOf={teacher.nameOf} totalExpected={teacher.students.length} />
+                  ) : (
+                    <TeacherResponses block={b} field={f} docs={teacher.docs} students={teacher.students} nameOf={teacher.nameOf} />
+                  )}
                 </div>
               )
             }
@@ -232,7 +238,9 @@ export function LessonBody({
               <div key={b.id}>
                 <ResponseCollector classId={classId} lessonId={lesson.id} step={step} isGateOpen={isOpen}>
                     {(submitted, doc) =>
-                      step.activity && submitted ? (
+                      isClosingReflection ? (
+                        <ReflectionBoard docs={submitted && doc ? [doc] : []} fieldKey={step.fields[0].key} nameOf={nameOf} own />
+                      ) : step.activity && submitted ? (
                         <div className="flex flex-col" style={{ gap: 24, marginTop: 24 }}>
                           <ShareBar classId={classId} lessonId={lesson.id} stepId={step.id} prompt={step.activity.share.prompt} unlocked={submitted} fields={step.fields} groupId={myGroup?.id ?? null} />
                           {/* 교수법 활동 1 은 공유까지다 — 모둠·게임이 없다 */}

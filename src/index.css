@@ -584,6 +584,25 @@
   min-width: 0;
 }
 
+/* 종강 소감 — 긴 글도 자르지 않고 읽을 수 있는 포스트잇 게시판 */
+.reflection-board {
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #e3d9c9;
+  border-radius: 20px;
+  background: #f7f3eb;
+  min-width: 0;
+}
+.reflection-board-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.reflection-board-count { padding: 4px 12px; border-radius: 999px; background: #fff; color: #5b5146; font-size: 14px; }
+.reflection-board-empty { margin: 0; padding: 32px 16px; border: 1px dashed #b9aa94; border-radius: 12px; text-align: center; color: #675a48; }
+.reflection-board-grid { column-width: 260px; column-gap: 20px; padding-top: 10px; }
+.reflection-note { display: inline-block; width: 100%; margin-bottom: 26px; position: relative; min-width: 0; min-height: 180px; padding: 28px 22px 24px; border-radius: 2px 2px 14px 2px; box-shadow: 2px 5px 10px #594b3520; color: #29251f; break-inside: avoid; }
+.reflection-note-tape { position: absolute; width: 68px; height: 22px; top: -10px; left: calc(50% - 34px); background: #ffffff99; border: 1px solid #ffffffaa; transform: rotate(-3deg); }
+.reflection-note-text { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+@media print {
+  .reflection-note { box-shadow: none; border: 1px solid #aaa; print-color-adjust: exact; }
+}
+
 /* 게임 무대 「크게 보기」(StageZoom) — 키우면 무대와 iframe 이 판 전체를 채운다. 작을 때는 각자 height 그대로 */
 [data-stage-zoom='big'] > * {
   flex: 1;

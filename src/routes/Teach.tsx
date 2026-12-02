@@ -209,7 +209,9 @@ export function Teach() {
                   </h2>
                 </div>
                 <p className="text-body-sm no-print" style={{ margin: '0 0 16px', opacity: 0.72 }}>
-                  아래는 학생 화면 그대로다. 잠긴 것은 학생에게도 잠겨 있다. 단추와 「… ▸」 접기만 강사에게 보인다.
+                  {lesson.layout === 'closing' && step.id === 'semester-reflection'
+                    ? '입력란 아래에서 제출된 소감을 포스트잇으로 확인하세요. 학생은 자신의 소감만 볼 수 있습니다.'
+                    : '아래는 학생 화면 그대로다. 잠긴 것은 학생에게도 잠겨 있다. 단추와 「… ▸」 접기만 강사에게 보인다.'}
                 </p>
 
                 <LessonBody
