@@ -166,7 +166,7 @@ export function Teach() {
               <button type="button" className="tab" aria-expanded={rosterOpen} onClick={() => setRosterOpen(true)}>
                 명단 · 출석 {students.length}/{enrolled.length}
               </button>
-              <MusicToggle />
+              <MusicToggle key={`${classId}:${lessonId}`} />
             </div>
             {steps.length > 0 ? (
               <div className="shell no-print" style={{ paddingBottom: 8 }}>
