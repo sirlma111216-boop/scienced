@@ -75,11 +75,11 @@ export function StudentGameInput({
       const round = Number(view.round ?? 0)
       const alive = (view.alive as string[] | undefined) ?? []
       const chosen = (v.doors as Record<string, number> | undefined)?.[String(round)]
-      if (!alive.includes(uid)) return <p className="text-body">이번 판에서 나갔다. 남은 사람 {alive.length}명의 결과를 기다린다.</p>
+      if (!alive.includes(uid)) return <p className="text-body">열린 문을 골라 통과했습니다. 남은 발표 후보는 {alive.length}명입니다.</p>
       return (
         <div>
           <p className="text-body" style={{ margin: 0 }}>
-            {round + 1}번째 문. 남은 사람 {alive.length}명. 열린 문을 고르면 통과한다. 시간 안에 못 고르면 발표자가 된다.
+            {round + 1}번째 판 · 남은 후보 {alive.length}명. 문 하나를 누르세요. 열린 문을 고르면 발표 후보에서 빠집니다.
           </p>
           <div className="flex flex-wrap gap-xs" style={{ marginTop: 10 }}>
             {[1, 2, 3].map((d) => (
@@ -88,7 +88,7 @@ export function StudentGameInput({
               </Button>
             ))}
           </div>
-          {typeof chosen === 'number' ? <Caption>문 {chosen}을 골랐다. 모두 고르면 문이 열린다.</Caption> : null}
+          {typeof chosen === 'number' ? <Caption>{chosen}번 문을 골랐습니다. 모두 선택하거나 시간이 지나면 문이 열립니다.</Caption> : null}
         </div>
       )
     }

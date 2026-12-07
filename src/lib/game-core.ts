@@ -210,7 +210,7 @@ function doors(ctx: GameContext): Derived {
     const choices = alive.map((u) => {
       const c = val(ps.find((p) => p.uid === u))
       const d = num((c.doors as Record<string, unknown> | undefined)?.[String(round)])
-      return { uid: u, door: d }
+      return { uid: u, door: d === 1 || d === 2 || d === 3 ? d : null }
     })
     const allChose = choices.every((c) => c.door !== null)
     const timeUp = ctx.now >= roundStart + 20000
@@ -234,15 +234,14 @@ function doors(ctx: GameContext): Derived {
   }
   const finished = alive.length <= PRESENTER_COUNT || round >= 8 || stalled !== null
   if (!finished) return { finished, winnerUids: [], reason: '', view: { round, alive, history } }
-  /* 발표자에 가까운 순서 — 문을 못 고른 사람 · 남은 사람 · 늦게 통과한 사람 */
+  // 이미 통과한 사람은 제외하고, 미선택자부터 남은 자리를 채운다.
   const order = (salt: string, uids: string[]) => shuffleSeeded(seed, `door-${salt}`, [...uids].sort())
-  const ranking = [
-    ...order('stalled', stalled ?? []),
-    ...order('alive', alive),
-    ...[...history].reverse().flatMap((h) => order(`out-${h.round}`, h.passed)),
-  ]
-  const { winners } = pickTwo(ctx, ranking)
-  const reason = stalled ? '시간 안에 문을 고르지 않은 사람이 있어 거기서 끝났다 — 못 고른 사람부터 둘' : `${round}번의 문 뒤에 마지막까지 남은 두 사람`
+  const missed = new Set(stalled)
+  const winners = [...order('stalled', [...missed]), ...order('alive', alive.filter(uid => !missed.has(uid)))].slice(0, PRESENTER_COUNT)
+  let reason = '열린 문을 고르지 못하고 마지막까지 남은 두 사람'
+  if (ps.length <= PRESENTER_COUNT) reason = '참가자가 두 명 이하여서 모두 발표합니다.'
+  else if (stalled) reason = '시간 종료. 문을 고르지 않은 사람부터 선정하고, 빈자리는 아직 통과하지 못한 사람 중에서 추첨했습니다.'
+  else if (alive.length > PRESENTER_COUNT) reason = `여덟 판을 마쳐 아직 통과하지 못한 ${alive.length}명 중 두 사람을 추첨했습니다.`
   return { finished, winnerUids: winners, reason, view: { round, alive, history } }
 }
 

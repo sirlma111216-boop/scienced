@@ -56,7 +56,7 @@ export const GAME_LIBRARY: Record<GameKind, GameSpec> = {
   doors: {
     kind: 'doors',
     name: '문 세 개',
-    rule: '문 하나를 고르세요. 열린 문을 고른 사람은 통과합니다. 마지막까지 남은 두 사람이 발표합니다.',
+    rule: '1·2·3번 문 중 하나를 누르세요. 열린 문을 고르면 발표 후보에서 빠집니다. 남은 두 사람이 발표합니다.',
     scope: 'individual',
     seconds: 120,
     winner: '마지막까지 통과하지 못하고 남은 두 사람',
@@ -205,6 +205,7 @@ export function gameSpec(kind: GameKind): GameSpec {
  */
 export function gameRule(kind: GameKind, options?: Record<string, unknown> | null): string {
   const rule = GAME_LIBRARY[kind].rule
+  if (kind === 'doors') return `${rule} 제한 시간이 지나면 선택하지 않은 사람부터 정합니다. 여덟 판이 끝나도 세 명 이상 남으면 남은 사람 중 두 명을 추첨합니다.`
   if (kind === 'rps') return `${rule} ${options?.pick === 'firstOut' ? '이기면 발표 후보에서 빠지고, 진 사람끼리 다시 겨룹니다. 두 명이 남으면 그 두 사람이 발표합니다. 홀수일 때 한 명은 다음 판을 기다립니다. 세 명이 남으면 먼저 한 번 겨뤄 진 한 명을 정하고, 이긴 사람과 기다린 사람이 겨뤄 두 번째 발표자를 정합니다.' : '이긴 사람이 다음 판에 올라가고, 마지막에 남은 두 사람이 발표합니다.'}`
   if (kind === 'flash') return `${rule} ${options?.pick === 'slowest' ? '가장 늦게 누른 두 사람이 발표합니다.' : '가장 빨리 누른 두 사람이 발표합니다.'}`
   if (kind === 'bingo' && options?.pick === 'slowest') return '한 줄이 되면 빙고를 누르세요. 모두 누르거나 45초가 지나면 가장 늦게 누른 두 사람이 발표합니다. 끝까지 안 누른 사람을 우선합니다.'
