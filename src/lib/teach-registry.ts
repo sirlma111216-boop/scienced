@@ -67,17 +67,18 @@ export function stepBlocks(step: Step, lesson: Lesson): Block[] {
   const mk = (kind: BlockKind, key: string, label: string, extra: Partial<Block> = {}): Block => ({ id: `${step.id}:${kind}:${key}`, kind, stepId: step.id, label, controls: CONTROLS[kind], ...extra })
 
   /* 오늘의 질문은 도입 맨 앞 — 답하면 출석이다. 두 화면이 같은 자리에 같은 블록을 그린다 (강의자 지시 2026-09-22) */
-  if (lesson.layout !== 'closing') {
+  if (lesson.layout !== 'closing' && lesson.layout !== 'reflection') {
     if (step.kind === 'intro') out.push(mk('question', 'question', '오늘의 질문 — 출석 · 모둠 나누기'))
     out.push(mk('roundBanner', 'round', '모둠'))
   }
   /* 묻는 것이 먼저다 — 자료보다 앞에 둔다 (강의자 지시 2026-09-21) */
-  if (step.prompt) out.push(mk('prompt', 'prompt', `물음 · ${step.prompt}`))
+  if (step.prompt && lesson.layout !== 'reflection') out.push(mk('prompt', 'prompt', `물음 · ${step.prompt}`))
   if (step.activity) out.push(mk('task', 'task', `과제 · ${step.activity.task}`))
   for (const m of step.material) {
     if (m.gate?.type === 'afterReveal') out.push(mk('stimulusReveal', m.id, `자료 · ${m.title}`, { material: m, gateId: m.gate.of }))
     else out.push(mk('stimulus', m.id, `자료 · ${m.title}`, { material: m }))
   }
+  if (step.prompt && lesson.layout === 'reflection') out.push(mk('prompt', 'prompt', `물음 · ${step.prompt}`))
   if (step.concepts.length > 0) out.push(mk('concepts', 'cards', `개념 카드 ${step.concepts.length}장`))
   if (step.kind === 'wrapup' && step.recap?.length) out.push(mk('recap', 'recap', '기준 다시 보기'))
   const reasonOf = (f: FieldDef) => {

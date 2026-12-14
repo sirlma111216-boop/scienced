@@ -101,7 +101,7 @@ export function Lesson() {
           if (i >= 0) setStepIndex(i)
         }}
       >
-        {stepIndex === 0 ? <LessonHeader lesson={lesson} /> : null}
+        {stepIndex === 0 && lesson.layout !== 'reflection' ? <LessonHeader lesson={lesson} /> : null}
 
         <h2 className="text-headline" style={{ margin: '0 0 16px' }}>
           {step.title}
@@ -109,7 +109,7 @@ export function Lesson() {
 
         <LessonBody classId={classId!} courseId={courseId} lesson={lesson} step={step} session={session} round={activeRound} groupRounds={groupRounds} formationLesson={isFormationLesson} formationList={formation} question={question} nicknames={nicknames} />
 
-        <nav className="flex items-center gap-md no-print" style={{ marginTop: 48, paddingTop: 24, boxShadow: 'inset 0 1px 0 #f1f1f1' }}>
+        {steps.length > 1 ? <nav className="flex items-center gap-md no-print" style={{ marginTop: 48, paddingTop: 24, boxShadow: 'inset 0 1px 0 #f1f1f1' }}>
           <Button variant="secondary" disabled={stepIndex === 0} onClick={() => setStepIndex((i) => Math.max(0, i - 1))}>
             이전 단계
           </Button>
@@ -121,7 +121,7 @@ export function Lesson() {
           <Button disabled={stepIndex === steps.length - 1} onClick={() => setStepIndex((i) => Math.min(steps.length - 1, i + 1))}>
             다음 단계
           </Button>
-        </nav>
+        </nav> : null}
       </AppShell>
     </TheoryProvider>
   )

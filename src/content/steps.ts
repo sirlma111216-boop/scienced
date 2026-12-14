@@ -21,6 +21,7 @@ export const STEP_IDS: Record<Layout, string[]> = {
   edu80: ['intro', 'concepts', 'activity', 'concepts-2', 'activity-2', 'wrapup'],
   edu40: ['intro', 'concepts', 'activity', 'wrapup'],
   closing: ['semester-review', 'semester-reflection', 'semester-farewell'],
+  reflection: ['wrapup'],
 }
 
 /** 정리 칸의 key. 포트폴리오·검사가 같은 이름을 쓴다 */
@@ -30,6 +31,7 @@ export const INTRO_KEY = 'choice'
 
 /** 화면에 보이는 단계 이름 — 골격마다 다르다 (교수법의 `activity` 는 「활동 2」) */
 export function stepLabel(layout: Layout, stepId: string): string {
+  if (layout === 'reflection' && stepId === 'wrapup') return '과학교육론을 마치며'
   const closing: Record<string, string> = { 'semester-review': '한 학기 정리', 'semester-reflection': '나의 소감', 'semester-farewell': '나눔과 인사' }
   if (layout === 'closing' && closing[stepId]) return closing[stepId]
   if (stepId === 'activity-1') return '활동 1'
@@ -74,6 +76,12 @@ function conceptStep(id: string, order: number, cs: KeyConcept[], n: 1 | 2): Ste
 }
 
 export function buildSteps(lesson: Lesson): Step[] {
+  if (lesson.layout === 'reflection') {
+    // 기존 세 질문의 저장 경로와 키를 유지한다.
+    return [{ id: 'wrapup', kind: 'wrapup', order: 1, title: lesson.wrapup.title, shortTitle: lesson.wrapup.title,
+      material: [lesson.intro.stimulus], fields: lesson.wrapup.fields, concepts: [],
+      prompt: lesson.wrapup.prompt, promptGuidance: lesson.wrapup.guidance }]
+  }
   if (lesson.layout === 'closing') {
     // 이전 18강 응답과 섞이지 않는 새 경로. 일반 차시의 퀴즈·모둠·게임을 만들지 않는다.
     return [

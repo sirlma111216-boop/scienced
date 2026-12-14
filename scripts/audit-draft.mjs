@@ -28,6 +28,16 @@ for (const c of await loadCourses()) {
       continue
     }
     docs += 1
+    if (l.layout === 'reflection') {
+      const source = norm(await readFile(`${DIR}/${name}`, 'utf8'))
+      const texts = [l.title, l.centralQuestion, ...l.objectives, l.intro.stimulus.title, l.intro.stimulus.body,
+        l.wrapup.prompt, l.wrapup.guidance, ...l.wrapup.fields.flatMap(f => [f.label, f.help])]
+      for (const t of texts) if (!source.includes(norm(t))) {
+        bad += 1
+        fail('교육론 종강 문서 ↔ 코드', `${at} 문서에 「${t.slice(0, 40)}」 이 없다`)
+      }
+      continue
+    }
     if (l.layout === 'closing') {
       const source = norm(await readFile(`${DIR}/${name}`, 'utf8'))
       const texts = [l.title, l.centralQuestion, ...l.objectives, l.intro.stimulus.body, l.wrapup.prompt,

@@ -27,6 +27,20 @@ for (const course of await loadCourses()) {
     lessons += 1
     const at = where(l)
 
+    if (l.layout === 'reflection') {
+      const steps = buildSteps(l)
+      const fields = steps.flatMap(s => s.fields)
+      if (course.courseId !== 'edu' || l.id !== '11') fail('교육론 종강', '지정된 종강 차시가 아니다')
+      if (steps.length !== 1 || steps[0].id !== 'wrapup' || steps[0].title !== '과학교육론을 마치며') fail('교육론 종강', '종강 한 단계여야 한다')
+      if (fields.map(f => f.key).join(',') !== 'courseImpression,microteachingImpression,goodScienceLesson' || fields.some(f => !f.required)) fail('교육론 종강', '기존 세 질문의 저장 키와 필수 여부를 유지해야 한다')
+      const blocks = steps.flatMap(s => stepBlocks(s, l))
+      if (blocks.map(b => b.kind).join(',') !== 'stimulus,prompt,field,field,field') fail('교육론 종강', '학기 정리·안내·세 질문만 표시해야 한다')
+      if (['intro','concepts','activity'].some(id => !l.legacyStepIds?.includes(id))) fail('교육론 종강', '이전 응답 경로가 누락됐다')
+      if (l.activity || l.concepts.length || !l.intro.stimulus.body.trim()) fail('교육론 종강', '새 개념·활동 없이 학기를 정리해야 한다')
+      pass('교육론 종강', '학기 정리와 기존 세 질문을 한 화면에 표시하고 응답 경로를 유지한다')
+      continue
+    }
+
     // 2026-11-29 요청: 교수법 종강은 원고 · 소감 한 칸 · 자발적 나눔, 20~30분.
     if (l.layout === 'closing') {
       const steps = buildSteps(l)

@@ -3,9 +3,9 @@ import type { Lesson, LessonId, LessonIndexEntry } from '../../types'
 /**
  * 과학교육론 11차시 — 색인과 내용 불러오기 (8차 8.2).
  *
- * 1강은 교과교수법 1강과 같다 (강의자 답 4). 2~5강은 80분, 6~11강은 40분.
+ * 1강은 교과교수법 1강과 같다 (강의자 답 4). 2~5강은 80분, 6~10강은 40분. 11강은 종강 한 화면이다.
  */
-const idx = (id: LessonId, order: number, layout: 'method' | 'edu80' | 'edu40', title: string, centralQuestion: string, published: boolean, legacyStepIds?: string[]): LessonIndexEntry => ({
+const idx = (id: LessonId, order: number, layout: 'method' | 'edu80' | 'edu40' | 'reflection', title: string, centralQuestion: string, published: boolean, legacyStepIds?: string[]): LessonIndexEntry => ({
   id,
   courseId: 'edu',
   order,
@@ -30,7 +30,7 @@ export const EDU_INDEX: LessonIndexEntry[] = [
   idx('08', 8, 'edu40', '좋은 비유에는 한계선이 있다', '비유와 모형 때문에 생긴 오해를 학생이 스스로 고치도록 어떻게 도울 것인가?', false, EDU_LEGACY_STEP_IDS),
   idx('09', 9, 'edu40', '모두가 근거를 말하는 모둠 토론', '모둠에서 한 학생만 대답할 때, 다른 학생도 자료를 보고 자기 생각을 말하게 하려면 어떻게 할까?', false, EDU_LEGACY_STEP_IDS),
   idx('10', 10, 'edu40', '과학만으로 답이 정해지지 않을 때', '같은 관찰 기록을 보고도 의견이 갈릴 때, 교사는 어디까지 정리하고 무엇을 학생에게 맡길까?', false, EDU_LEGACY_STEP_IDS),
-  idx('11', 11, 'edu40', '평가로 확인하고 다음 배움을 돕기', '학생의 탐구를 무엇으로 평가하고, 그 결과를 다음 학습에 어떻게 활용할 것인가?', false, EDU_LEGACY_STEP_IDS),
+  idx('11', 11, 'reflection', '과학교육론을 마치며', '한 학기의 배움과 마이크로티칭을 돌아보며, 나는 좋은 과학 수업을 어떻게 생각하게 되었는가?', false, [...EDU_LEGACY_STEP_IDS, 'intro', 'concepts', 'activity']),
 ]
 
 const loaders: Record<string, () => Promise<{ lesson: Lesson }>> = {

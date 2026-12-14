@@ -12,7 +12,7 @@ export type CourseId = 'method' | 'edu'
 export type LessonId = string
 
 /** 차시 골격. 4.1 · 4.2 */
-export type Layout = 'method' | 'edu80' | 'edu40' | 'closing'
+export type Layout = 'method' | 'edu80' | 'edu40' | 'closing' | 'reflection'
 
 /** 발표자 선정 게임 종류 (6절). 라이브러리는 games.ts 에 있다. */
 export type GameKind =
@@ -330,7 +330,7 @@ interface LessonBase {
 }
 
 export interface RegularLesson extends LessonBase {
-  layout: Exclude<Layout, 'closing'>
+  layout: Exclude<Layout, 'closing' | 'reflection'>
   activity: Activity
 }
 
@@ -347,7 +347,14 @@ export interface ClosingLesson extends LessonBase {
   }
 }
 
-export type Lesson = RegularLesson | ClosingLesson
+/** 한 화면에서 학기를 돌아보고 기존 종강 질문에 답하는 차시. */
+export interface ReflectionLesson extends LessonBase {
+  layout: 'reflection'
+  activity?: never
+  wrapup: Wrapup & { title: string; fields: FieldDef[]; guidance: string }
+}
+
+export type Lesson = RegularLesson | ClosingLesson | ReflectionLesson
 
 /** 차시 색인 — 내용 없이 목록을 그리는 데 쓴다. 미공개 차시의 내용은 번들에서 따로 내려온다 */
 export interface LessonIndexEntry {
