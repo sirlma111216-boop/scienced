@@ -107,13 +107,13 @@ export function buildSteps(lesson: Lesson): Step[] {
     id: 'wrapup',
     kind: 'wrapup',
     order: steps.length + 1,
-    title: '정리',
-    shortTitle: '정리',
+    title: lesson.wrapup.title ?? '정리',
+    shortTitle: lesson.wrapup.title ?? '정리',
     material: [],
-    fields: [{ key: WRAPUP_KEY, kind: 'longtext', label: '오늘의 정리', help: lesson.wrapup.prompt, required: true }],
+    fields: lesson.wrapup.fields ?? [{ key: WRAPUP_KEY, kind: 'longtext', label: '오늘의 정리', help: lesson.wrapup.prompt, required: true }],
     concepts: [],
     prompt: lesson.wrapup.prompt,
-    recap: [...lesson.concepts, ...(lesson.concepts2 ?? [])],
+    recap: lesson.wrapup.fields ? undefined : [...lesson.concepts, ...(lesson.concepts2 ?? [])],
   })
   return steps
 }

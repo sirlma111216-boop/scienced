@@ -202,6 +202,30 @@ export const lesson: Lesson = {
     }
   },
   "wrapup": {
-    "prompt": "평가 방법을 정한 근거가 된 개념은 무엇인가? 그 개념이 없었다면 학생의 배움에서 무엇을 확인하지 못했을지 쓰세요."
+    "title": "과학교육론을 마치며",
+    "prompt": "한 학기를 돌아보며 세 가지 질문에 편하게 답해 주세요.",
+    "fields": [
+      {
+        "key": "courseImpression",
+        "kind": "longtext",
+        "label": "1. 이번 학기 과학교육론 수업은 어떠셨나요?",
+        "help": "기억에 남는 수업이나 토론, 새롭게 생각하게 된 점, 아쉬웠던 점 가운데 하고 싶은 이야기를 적어 주세요.",
+        "required": true
+      },
+      {
+        "key": "microteachingImpression",
+        "kind": "longtext",
+        "label": "2. 직접 마이크로티칭을 하거나 동료의 수업을 보면서 무엇을 느꼈나요?",
+        "help": "내 수업에서 예상과 달랐던 순간이나 동료의 수업을 보며 ‘나도 저렇게 해 보고 싶다’고 느낀 순간을 하나 떠올려 보세요.",
+        "required": true
+      },
+      {
+        "key": "goodScienceLesson",
+        "kind": "longtext",
+        "label": "3. 내가 생각하는 좋은 과학 수업은 어떤 수업인가요?",
+        "help": "첫 시간에 함께 생각했던 질문입니다. 지금의 답을 자신의 말로 한두 문장 적어 주세요.",
+        "required": true
+      }
+    ]
   }
 }

@@ -256,6 +256,8 @@ export interface Intro {
 /** 칸 하나. 꼴은 정해져 있다 — 근거가 된 개념과, 그 개념이 없었다면 달리 했을 것 */
 export interface Wrapup {
   prompt: string
+  title?: string
+  fields?: FieldDef[]
 }
 
 /* ─────────────────────────── 이론 배경 (5차) — 정리 끝 「더 읽기」 ─────────────────────────── */
