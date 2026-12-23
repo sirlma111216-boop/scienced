@@ -32,10 +32,13 @@ function Grades({admin,cid,course,title,enrolled}:{admin:boolean;cid:string;cour
   void apiPost<{ok:boolean;grade?:Grade}>('/api/my-grades',{classId:cid}).then(r=>{
    if(!live)return
    setMsg(r.ok?'':'성적 조회 재시도')
-   if(r.grade){setGrade(r.grade);ref.current?.showModal()}
+   if(r.grade)setGrade(r.grade)
   })
   return ()=>{live=false}
  },[admin,cid,enrolled,retry])
+ useEffect(()=>{
+  if(!admin&&enrolled&&grade&&ref.current&&!ref.current.open)ref.current.showModal()
+ },[admin,enrolled,grade])
  async function preview(file:File){
   setBusy(true);setRows([]);setMsg('제출 기록을 확인하고 있습니다.')
   try{
