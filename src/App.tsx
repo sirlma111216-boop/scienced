@@ -1,3 +1,4 @@
+import { GradePortal } from "./GradePortal"
 import { Suspense, lazy, type ComponentType } from 'react'
 import { Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { AuthProvider, needsSetup, useAuth } from '@/lib/auth'
@@ -134,6 +135,7 @@ export function App() {
   return (
     <AuthProvider>
       <Suspense fallback={<Loading />}>
+        <GradePortal />
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/reset-password" element={<ResetPassword />} />
